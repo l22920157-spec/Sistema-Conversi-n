@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conversor de sistemas de numeracion: decimal, binario, octal y hexadecimal.">
+  <title>Conversor de Sistemas de Numeracion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <main class="app-container">
+    <header class="app-header">
+      <div class="icon-badge" aria-hidden="true">#</div>
+      <h1>Conversor de Numeracion</h1>
+      <p>Decimal, binario, octal y hexadecimal en tiempo real.</p>
+    </header>
+
+    <section class="converter-card" aria-label="Conversor de sistemas de numeracion">
+      <div class="input-section">
+        <div class="section-label">
+          <span class="dot" aria-hidden="true"></span>
+          Sistema de origen
+        </div>
+
+        <div class="base-select-row" id="baseSelector" aria-label="Seleccionar base de origen">
+          <button class="base-option active" type="button" data-base="10">
+            <span class="base-num">10</span>
+            Decimal
+          </button>
+          <button class="base-option" type="button" data-base="2">
+            <span class="base-num">2</span>
+            Binario
+          </button>
+          <button class="base-option" type="button" data-base="8">
+            <span class="base-num">8</span>
+            Octal
+          </button>
+          <button class="base-option" type="button" data-base="16">
+            <span class="base-num">16</span>
+            Hexadecimal
+          </button>
+        </div>
+
+        <div class="input-wrapper">
+          <input type="text" id="inputValue" placeholder="Ingresa un valor..." autocomplete="off" spellcheck="false">
+          <button class="clear-btn" id="clearBtn" type="button" title="Limpiar" aria-label="Limpiar valor">x</button>
+        </div>
+
+        <div class="validation-msg" id="validationMsg" role="alert">
+          <span aria-hidden="true">!</span>
+          <span id="validationText"></span>
+        </div>
+      </div>
+
+      <div class="divider" aria-hidden="true">
+        <div class="line"></div>
+        <span class="icon">=</span>
+        <div class="line"></div>
+      </div>
+
+      <div class="results-section">
+        <div class="section-label">Resultados</div>
+        <div class="result-grid" id="resultGrid">
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon" aria-hidden="true">...</div>
+            <p>Escribe un valor para ver las conversiones.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      Conversion con <kbd>parseInt()</kbd> y <kbd>toString()</kbd>.
+    </footer>
+  </main>
+
+  <script src="converter.js"></script>
+</body>
+
+</html>
